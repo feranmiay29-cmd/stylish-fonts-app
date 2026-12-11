@@ -1,164 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Stylish Fonts & Bio Maker</title>
-  <script>
-    document.write('<scr' + 'ipt src="https://' + 'telegram.org' + '/js/telegram-web-app.js"></scr' + 'ipt>');
-    document.write('<scr' + 'ipt src="https://' + 'libtl.com' + '/sdk.js" data-zone="12474508" data-sdk="show_12474508"></scr' + 'ipt>');
-  </script>
-  <style>
-    :root {
-      --bg: var(--tg-theme-bg-color, #ffffff);
-      --text: var(--tg-theme-text-color, #111111);
-      --hint: var(--tg-theme-hint-color, #707579);
-      --card: var(--tg-theme-secondary-bg-color, #f4f4f5);
-      --btn: var(--tg-theme-button-color, #2481cc);
-      --btn-text: var(--tg-theme-button-text-color, #ffffff);
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 16px; background-color: var(--bg); color: var(--text); }
-    h2 { margin: 0 0 6px; font-size: 20px; }
-    p.sub { margin: 0 0 14px; font-size: 13px; color: var(--hint); }
-    input {
-      width: 100%; padding: 14px; font-size: 16px;
-      border: 2px solid var(--btn); border-radius: 12px;
-      background: var(--card); color: var(--text);
-      outline: none; margin-bottom: 16px;
-    }
-    .section-title {
-      font-size: 13px; font-weight: 700; color: var(--hint);
-      text-transform: uppercase; letter-spacing: 0.5px;
-      margin: 18px 0 10px;
-    }
-    .font-card {
-      background: var(--card); padding: 12px 14px;
-      border-radius: 12px; margin-bottom: 10px;
-      display: flex; justify-content: space-between; align-items: center;
-      cursor: pointer; transition: transform 0.1s;
-    }
-    .font-card:active { transform: scale(0.98); }
-    .font-label { font-size: 11px; color: var(--hint); display: block; margin-bottom: 3px; }
-    .font-output {
-      font-size: 17px; word-break: break-word;
-      user-select: none; -webkit-user-select: none;
-    }
-    .copy-badge {
-      background: var(--btn); color: var(--btn-text);
-      font-size: 12px; font-weight: 600; padding: 7px 11px;
-      border-radius: 8px; flex-shrink: 0; margin-left: 10px;
-    }
-    .copy-badge.locked { background: #e67e22; color: #ffffff; }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: #222; color: #fff; padding: 10px 18px;
-      border-radius: 20px; font-size: 13px; opacity: 0;
-      transition: opacity 0.25s; pointer-events: none; z-index: 999;
-      text-align: center; max-width: 90%;
-    }
-    .toast.show { opacity: 1; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Stylish Fonts & Bio Maker</title>
+<script>
+document.write('<scr'+'ipt src="https://'+'telegram.org'+'/js/telegram-web-app.js"></scr'+'ipt>');
+document.write('<scr'+'ipt src="https://'+'libtl.com'+'/sdk.js" data-zone="12474508" data-sdk="show_12474508"></scr'+'ipt>');
+</script>
+<style>
+:root{--bg:var(--tg-theme-bg-color,#fff);--text:var(--tg-theme-text-color,#111);--hint:var(--tg-theme-hint-color,#707579);--card:var(--tg-theme-secondary-bg-color,#f4f4f5);--btn:var(--tg-theme-button-color,#2481cc);--btn-text:var(--tg-theme-button-text-color,#fff)}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;padding:16px;background:var(--bg);color:var(--text)}
+h2{margin:0 0 6px;font-size:20px}
+p.sub{margin:0 0 14px;font-size:13px;color:var(--hint)}
+input{width:100%;padding:14px;font-size:16px;border:2px solid var(--btn);border-radius:12px;background:var(--card);color:var(--text);outline:none;margin-bottom:16px}
+.section-title{font-size:13px;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 10px}
+.font-card{background:var(--card);padding:12px 14px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:transform .1s}
+.font-card:active{transform:scale(.98)}
+.font-label{font-size:11px;color:var(--hint);display:block;margin-bottom:3px}
+.font-output{font-size:17px;word-break:break-word;user-select:none;-webkit-user-select:none}
+.copy-badge{background:var(--btn);color:var(--btn-text);font-size:12px;font-weight:600;padding:7px 11px;border-radius:8px;flex-shrink:0;margin-left:10px}
+.copy-badge.locked{background:#e67e22;color:#fff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:999;text-align:center;max-width:90%}
+.toast.show{opacity:1}
+</style>
 </head>
 <body>
-
-  <h2>✨ Stylish Fonts & Bio</h2>
-  <p class="sub">Type your name or bio below, then tap any of the 25 styles to copy.</p>
-
-  <input type="text" id="userInput" placeholder="Type your text here..." value="Feranmi" />
-
-  <div class="section-title">Free Styles (10)</div>
-  <div id="freeFonts"></div>
-
-  <div class="section-title">👑 VIP Styles (15 — Watch Ad to Unlock Each)</div>
-  <div id="vipFonts"></div>
-
-  <div class="toast" id="toast">Copied to clipboard!</div>
-
-  <script>
-    const ZONE_ID = "12474508";
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.ready();
-      window.Telegram.WebApp.expand();
-    }
-
-    const unlockedStyles = new Set();
-    const normal = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    const styles = [
-      { id: "bold_serif", name: "Bold Serif", vip: false, map: "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗" },
-      { id: "bold_italic", name: "Bold Italic", vip: false, map: "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝐢𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝐮𝐯𝐰𝐱𝐲𝐳0123456789" },
-      { id: "sans_bold", name: "Modern Sans Bold", vip: false, map: "𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵" },
-      { id: "sans_italic", name: "Clean Sans Italic", vip: false, map: "𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻0123456789" },
-      { id: "script", name: "Script Cursive", vip: false, map: "𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏0123456789" },
-      { id: "bold_script", name: "Bold Cursive", vip: false, map: "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789" },
-      { id: "mono", name: "Typewriter Mono", vip: false, map: "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿" },
-      { id: "small_caps", name: "Aesthetic Small Caps", vip: false, map: "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ0123456789" },
-      { id: "bubbles", name: "Light Bubbles", vip: false, map: "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ0①②③④⑤⑥⑦⑧⑨" },
-      { id: "parens", name: "Parentheses", vip: false, map: "⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵0⑴⑵⑶⑷⑸⑹⑺⑻⑼" },
-      { id: "gothic", name: "Gothic Fraktur", vip: true, map: "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷0123456789" },
-      { id: "bold_gothic", name: "Bold Royal Gothic", vip: true, map: "𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖟𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟0123456789" },
-      { id: "double_struck", name: "Double Struck", vip: true, map: "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡" },
-      { id: "dark_bubbles", name: "Dark Neon Bubbles", vip: true, map: "🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩⓿❶❷❸❹❺❻❼❽❾" },
-      { id: "square_box", name: "Luxury Square Box", vip: true, map: "🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉0123456789" },
-      { id: "dark_square", name: "Black Square Tiles", vip: true, map: "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉0123456789" },
-      { id: "vaporwave", name: "Vaporwave Wide", vip: true, map: "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９" },
-      { id: "upside_down", name: "Upside Down Flip", vip: true, reverse: true, map: "∀qƆpƎℲפHIſʞ˥WNOԀQɹS┴∩ΛMX⅄Zɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz0ƖᄅƐㄣϛ9ㄥ86" },
-      { id: "slash_strike", name: "Aesthetic Slash", vip: true, combine: "\u0337", map: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789" },
-      { id: "underline", name: "Double Underline", vip: true, combine: "\u0333", map: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789" },
-      { id: "sparkles", name: "Aesthetic Sparkles", vip: true, prefix: "꧁✨ ", suffix: " ✨꧂", map: "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789" },
-      { id: "royal", name: "Royal Crown Frame", vip: true, prefix: "『👑 ", suffix: " 👑』", map: "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗" },
-      { id: "butterfly", name: "Butterfly Wings", vip: true, prefix: "⋆｡°✩ 🦋 ", suffix: " 🦋 ✩°｡⋆", map: "𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏0123456789" },
-      { id: "gamer_sword", name: "Pro Gamer Clan", vip: true, prefix: "▄︻デ══━一 ", suffix: " ╾━╤デ╦︻", map: "𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖟𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟0123456789" },
-      { id: "angel_halo", name: "Angel Wings", vip: true, prefix: "꧁༒☬ ", suffix: " ☬༒꧂", map: "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡" }
-    ];
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2500);
-    }
-
-    function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text);
-      } else {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-      }
-      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
-        window.Telegram.WebApp.HapticFeedback.impactOccurred("light");
-      }
-      showToast("Copied to clipboard!");
-    }
-
-    function convertText(text, style) {
-      const mapArr = Array.from(style.map);
-      let chars = Array.from(text);
-      if (style.reverse) chars = chars.reverse();
-      let converted = "";
-      for (let char of chars) {
-        const idx = normal.indexOf(char);
-        let mappedChar = idx !== -1 && mapArr[idx] ? mapArr[idx] : char;
-        if (style.combine && char !== " ") mappedChar += style.combine;
-        converted += mappedChar;
-      }
-      return (style.prefix || "") + converted + (style.suffix || "");
-    }
-
-    function renderFonts() {
-      const text = document.getElementById("userInput").value || "Feranmi";
-      const freeContainer = document.getElementById("freeFonts");
-      const vipContainer = document.getElementById("vipFonts");
-      freeContainer.innerHTML = "";
-      vipContainer.innerHTML = "";
-
-      styles.forEach(style => {
-        const result = convertText(text, style);
-        const card = document.createElement("div");
-        card.className = "font-card";
-        const isLocked = style.vip && !unlockedStyles.has(style.id);
+<h2>✨ Stylish Fonts & Bio</h2>
+<p class="sub">Type your name or bio below, then tap any of the 25 styles to copy.</p>
+<input type="text" id="userInput" placeholder="Type your text here..." value="Feranmi" />
+<div class="section-title">Free Styles (10)</div>
+<div id="freeFonts"></div>
+<div class="section-title">👑 VIP Styles (15 — Watch Ad to Unlock Each)</div>
+<div id="vipFonts"></div>
+<div class="toast" id="toast">Copied to clipboard!</div>
+<script>
+const ZONE_ID="12474508";
+if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}
+const unlockedStyles=new Set();
+const normal="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+const styles=[
+{id:"bold_serif",name:"Bold Serif",vip:false,map:"𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗"},
+{id:"bold_italic",name:"Bold Italic",vip:false,map:"𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝐢𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝐮𝐯𝐰𝐱𝐲𝐳0123456789"},
+{id:"sans_bold",name:"Modern Sans Bold",vip:false,map:"𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵"},
+{id:"sans_italic",name:"Clean Sans Italic",vip:false,map:"𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻0123456789"},
+{id:"script",name:"Script Cursive",vip:false,map:"𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏0123456789"},
+{id:"bold_script",name:"Bold Cursive",vip:false,map:"𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789"},
+{id:"mono",name:"Typewriter Mono",vip:false,map:"𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿"},
+{id:"small_caps",name:"Aesthetic Small Caps",vip:false,map:"ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ0123456789"},
+{id:"bubbles",name:"Light Bubbles",vip:false,map:"ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ0①②③④⑤⑥⑦⑧⑨"},
+{id:"parens",name:"Parentheses",vip:false,map:"⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒴⒵0⑴⑵⑶⑷⑸⑹⑺⑻⑼"},
+{id:"gothic",name:"Gothic Fraktur",vip:true,map:"𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷0123456789"},
+{id:"bold_gothic",name:"Bold Royal Gothic",vip:true,map:"𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖟𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟0123456789"},
+{id:"double_struck",name:"Double Struck",vip:true,map:"𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡"},
+{id:"dark_bubbles",name:"Dark Neon Bubbles",vip:true,map:"🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩⓿❶❷❸❹❺❻❼❽❾"},
+{id:"square_box",name:"Luxury Square Box",vip:true,map:"🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉0123456789"},
+{id:"dark_square",name:"Black Square Tiles",vip:true,map:"🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉0123456789"},
+{id:"vaporwave",name:"Vaporwave Wide",vip:true,map:"ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９"},
+{id:"upside_down",name:"Upside Down Flip",vip:true,reverse:true,map:"∀qƆpƎℲפHIſʞ˥WNOԀQɹS┴∩ΛMX⅄Zɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz0ƖᄅƐㄣϛ9ㄥ86"},
+{id:"slash_strike",name:"Aesthetic Slash",vip:true,combine:"\u0337",map:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"},
+{id:"underline",name:"Double Underline",vip:true,combine:"\u0333",map:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"},
+{id:"sparkles",name:"Aesthetic Sparkles",vip:true,prefix:"꧁✨ ",suffix:" ✨꧂",map:"𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789"},
+{id:"royal",name:"Royal Crown Frame",vip:true,prefix:"『👑 ",suffix:" 👑』",map:"𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗"},
+{id:"butterfly",name:"Butterfly Wings",vip:true,prefix:"⋆｡°✩ 🦋 ",suffix:" 🦋 ✩°｡⋆",map:"𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏0123456789"},
+{id:"gamer_sword",name:"Pro Gamer Clan",vip:true,prefix:"▄︻デ══━一 ",suffix:" ╾━╤デ╦︻",map:"𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖟𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟0123456789"},
+{id:"angel_halo",name:"Angel Wings",vip:true,prefix:"꧁༒☬ ",suffix:" ☬༒꧂",map:"𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡"}
+];
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
+function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text)}else{const el=document.createElement("textarea");el.value=text;document.body.appendChild(el);el.select();document.execCommand("copy");document.body.removeChild(el)}if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback){window.Telegram.WebApp.HapticFeedback.impactOccurred("light")}showToast("Copied to clipboard!")}
+function convertText(text,style){const mapArr=Array.from(style.map);let chars=Array.from(text);if(style.reverse)chars=chars.reverse();let out="";for(let c of chars){const idx=normal.indexOf(c);let mc=idx!==-1&&mapArr[idx]?mapArr[idx]:c;if(style.combine&&c!==" ")mc+=style.combine;out+=mc}return(style.prefix||"")+out+(style.suffix||"")}
+function renderFonts(){const text=document.getElementById("userInput").value||"Feranmi";const freeC=document.getElementById("freeFonts");const vipC=document.getElementById("vipFonts");freeC.innerHTML="";vipC.innerHTML="";styles.forEach(s=>{const res=convertText(text,s);const isL=s.vip&&!unlockedStyles.has(s.id);const card=document.createElement("div");card.className="font-card";const left=document.createElement("div");const lbl=document.createElement("span");lbl.className="font-label";lbl.textContent=s.name;const out=document.createElement("div");out.className="font-output";out.textContent=res;left.appendChild(lbl);left.appendChild(out);const badge=document.createElement("span");badge.className=isL?"copy-badge locked":"copy-badge";badge.textContent=isL?"🔒 Watch Ad":"Copy";card.appendChild(left);card.appendChild(badge);card.onclick=()=>isL?triggerMonetagAd(s.id,res):copyText(res);(s.vip?vipC:freeC).appendChild(card)})}
+function triggerMonetagAd(id,txt){const showAd=window["show_"+ZONE_ID];if(typeof showAd==="function"){showAd().then(()=>{unlockedStyles.add(id);renderFonts();copyText(txt);showToast("🎉 Style Unlocked & Copied!")}).catch(e=>{showToast("Ad status: "+(e&&e.message?e.message:"No ads available right now"))})}else{showToast("SDK script not loaded yet—reload and try again.")}}
+document.getElementById("userInput").addEventListener("input",renderFonts);
+renderFonts();
+</script>
+</body>
+</html>
