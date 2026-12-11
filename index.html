@@ -4,19 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Stylish Fonts & Bio Maker</title>
-  <script>
-    (function() {
-      var tgScript = document.createElement("script");
-      tgScript.src = "https://" + "telegram.org" + "/js/telegram-web-app.js";
-      document.head.appendChild(tgScript);
-
-      var mScript = document.createElement("script");
-      mScript.src = "https://" + "libtl.com" + "/sdk.js";
-      mScript.setAttribute("data-zone", "12474508");
-      mScript.setAttribute("data-sdk", "show_12474508");
-      document.head.appendChild(mScript);
-    })();
-  </script>
+  <script src="https://telegram.org"></script>
+  <script src="https://libtl.com" data-zone="12474508" data-sdk="show_12474508"></script>
   <style>
     :root {
       --bg: var(--tg-theme-bg-color, #ffffff);
@@ -86,12 +75,10 @@
   <div class="toast" id="toast">Copied to clipboard!</div>
 
   <script>
-    window.addEventListener("load", function() {
-      if (window.Telegram && window.Telegram.WebApp) {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
-      }
-    });
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
 
     const unlockedStyles = new Set();
 
@@ -115,7 +102,7 @@
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
+      setTimeout(() => toast.classList.remove("show"), 2500);
     }
 
     function copyText(text) {
@@ -189,11 +176,11 @@
           renderFonts();
           copyText(textToCopyAfterAd);
           showToast("🎉 Style Unlocked & Copied!");
-        }).catch(() => {
-          showToast("Ad closed early or unavailable. Try again!");
+        }).catch((err) => {
+          showToast("No ad available right now or closed early.");
         });
       } else {
-        showToast("Ad still loading, tap again in 2 seconds...");
+        showToast("SDK blocked or loading—check Airtel data/VPN or reload.");
       }
     }
 
