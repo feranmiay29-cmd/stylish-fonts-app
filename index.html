@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Stylish Fonts & Bio Maker</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #111111);
+      --hint: var(--tg-theme-hint-color, #707579);
+      --card: var(--tg-theme-secondary-bg-color, #f4f4f5);
+      --btn: var(--tg-theme-button-color, #2481cc);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0; padding: 16px;
+      background-color: var(--bg); color: var(--text);
+    }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    p.sub { margin: 0 0 14px; font-size: 13px; color: var(--hint); }
+    input {
+      width: 100%; padding: 14px; font-size: 16px;
+      border: 2px solid var(--btn); border-radius: 12px;
+      background: var(--card); color: var(--text);
+      outline: none; margin-bottom: 16px;
+    }
+    .font-card {
+      background: var(--card); padding: 12px 14px;
+      border-radius: 12px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; transition: transform 0.1s;
+    }
+    .font-card:active { transform: scale(0.98); }
+    .font-label { font-size: 11px; color: var(--hint); display: block; margin-bottom: 3px; }
+    .font-output { font-size: 17px; word-break: break-word; }
+    .copy-badge {
+      background: var(--btn); color: var(--btn-text);
+      font-size: 12px; font-weight: 600; padding: 6px 10px;
+      border-radius: 8px; flex-shrink: 0; margin-left: 10px;
+    }
+    .vip-box {
+      border: 1px dashed var(--btn); padding: 14px;
+      border-radius: 12px; text-align: center; margin: 16px 0;
+    }
+    .vip-btn {
+      background: var(--btn); color: var(--btn-text);
+      border: none; padding: 12px 18px; border-radius: 10px;
+      font-size: 14px; font-weight: 600; cursor: pointer; width: 100%;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #222; color: #fff; padding: 10px 18px;
+      border-radius: 20px; font-size: 13px; opacity: 0;
+      transition: opacity 0.25s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <h2>✨ Stylish Fonts & Bio</h2>
+  <p class="sub">Type your name or bio below, then tap any style to copy.</p>
+
+  <input type="text" id="userInput" placeholder="Type your text here..." value="Telegram Pro" />
+
+  <div id="freeFonts"></div>
+
+  <div class="vip-box" id="vipBox">
+    <p style="margin:0 0 10px; font-size:13px;">🔒 Unlock <b>VIP Aesthetic Fonts & Symbols</b></p>
+    <button class="vip-btn" onclick="unlockVip()">✨ Unlock VIP Styles (Free)</button>
+  </div>
+
+  <div id="vipFonts" style="display:none;"></div>
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    const normal = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    const styles = [
+      { name: "Bold Serif", vip: false, map: "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗" },
+      { name: "Bold Italic", vip: false, map: "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛0123456789" },
+      { name: "Script Cursive", vip: false, map: "𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏0123456789" },
+      { name: "Bold Cursive", vip: false, map: "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789" },
+      { name: "Monospace", vip: false, map: "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿" },
+      { name: "Bubbles", vip: false, map: "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ0①②③④⑤⑥⑦⑧⑨" },
+      { name: "Gothic Fraktur", vip: true, map: "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷0123456789" },
+      { name: "Bold Gothic", vip: true, map: "𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖟𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟0123456789" },
+      { name: "Double Struck", vip: true, map: "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡" },
+      { name: "Small Caps", vip: true, map: "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ0123456789" },
+      { name: "Aesthetic Sparkles", vip: true, prefix: "꧁✨ ", suffix: " ✨꧂", map: "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789" },
+      { name: "Royal Frame", vip: true, prefix: "『👑 ", suffix: " 👑』", map: "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗" }
+    ];
+
+    function convertText(text, style) {
+      const mapArr = Array.from(style.map);
+      let converted = "";
+      for (let char of text) {
+        const idx = normal.indexOf(char);
+        converted += idx !== -1 && mapArr[idx] ? mapArr[idx] : char;
+      }
+      return (style.prefix || "") + converted + (style.suffix || "");
+    }
+
+    function renderFonts() {
+      const text = document.getElementById("userInput").value || "Telegram Pro";
+      const freeContainer = document.getElementById("freeFonts");
+      const vipContainer = document.getElementById("vipFonts");
+      freeContainer.innerHTML = "";
+      vipContainer.innerHTML = "";
+
+      styles.forEach(style => {
+        const result = convertText(text, style);
+        const card = document.createElement("div");
+        card.className = "font-card";
+        card.innerHTML = `
+          <div>
+            <span class="font-label">${style.name}</span>
+            <div class="font-output">${result}</div>
+          </div>
+          <span class="copy-badge">Copy</span>
+        `;
+        card.onclick = () => {
+          navigator.clipboard.writeText(result);
+          if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+          const toast = document.getElementById("toast");
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 1500);
+        };
+        if (style.vip) vipContainer.appendChild(card);
+        else freeContainer.appendChild(card);
+      });
+    }
+
+    function unlockVip() {
+      // MONETAG AD PLACEHOLDER: When you turn 18 in March, paste your Monetag Rewarded Interstitial function here!
+      document.getElementById("vipBox").style.display = "none";
+      document.getElementById("vipFonts").style.display = "block";
+    }
+
+    document.getElementById("userInput").addEventListener("input", renderFonts);
+    renderFonts();
+  </script>
+</body>
+</html>
