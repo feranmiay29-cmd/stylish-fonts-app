@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Stylish Fonts & Bio Maker</title>
   <script src="https://telegram.org"></script>
-  <script src='https://libtl.com' data-zone='12474508' data-sdk='show_12474508'></script>
+  <script src="https://libtl.com" data-zone="12474508" data-sdk="show_12474508"></script>
   <style>
     :root {
       --bg: var(--tg-theme-bg-color, #ffffff);
@@ -160,8 +160,8 @@
     }
 
     function triggerMonetagAd(styleId, textToCopyAfterAd) {
-      if (typeof show_12474508 === "function") {
-        show_12474508().then(() => {
+      if (typeof window.show_12474508 === "function") {
+        window.show_12474508().then(() => {
           unlockedStyles.add(styleId);
           renderFonts();
           copyText(textToCopyAfterAd);
