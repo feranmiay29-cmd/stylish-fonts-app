@@ -15,10 +15,7 @@
       --btn-text: var(--tg-theme-button-text-color, #ffffff);
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      margin: 0; padding: 16px;
-      background-color: var(--bg); color: var(--text);
-    }
+    body { margin: 0; padding: 16px; background-color: var(--bg); color: var(--text); }
     h2 { margin: 0 0 6px; font-size: 20px; }
     p.sub { margin: 0 0 14px; font-size: 13px; color: var(--hint); }
     input {
@@ -70,7 +67,7 @@
 
   <div class="vip-box" id="vipBox">
     <p style="margin:0 0 10px; font-size:13px;">🔒 Unlock <b>VIP Aesthetic Fonts & Symbols</b></p>
-    <button class="vip-btn" onclick="unlockVip()">✨ Unlock VIP Styles (Free)</button>
+    <button class="vip-btn" onclick="unlockVip()">✨ Unlock VIP Styles (Watch Ad)</button>
   </div>
 
   <div id="vipFonts" style="display:none;"></div>
@@ -138,7 +135,6 @@
     }
 
     function unlockVip() {
-      // MONETAG AD PLACEHOLDER: When you turn 18 in March, paste your Monetag Rewarded Interstitial function here!
       document.getElementById("vipBox").style.display = "none";
       document.getElementById("vipFonts").style.display = "block";
     }
