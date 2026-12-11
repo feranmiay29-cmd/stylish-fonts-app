@@ -6,14 +6,14 @@
   <title>Stylish Fonts & Bio Maker</title>
   <script>
     (function() {
-      var tgScript = document.createElement('script');
-      tgScript.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
+      var tgScript = document.createElement("script");
+      tgScript.src = "https://" + "telegram.org" + "/js/telegram-web-app.js";
       document.head.appendChild(tgScript);
 
-      var mScript = document.createElement('script');
-      mScript.src = 'https://' + 'https://libtl.com';
-      mScript.setAttribute('data-zone', '12474508');
-      mScript.setAttribute('data-sdk', 'show_12474508');
+      var mScript = document.createElement("script");
+      mScript.src = "https://" + "libtl.com" + "/sdk.js";
+      mScript.setAttribute("data-zone", "12474508");
+      mScript.setAttribute("data-sdk", "show_12474508");
       document.head.appendChild(mScript);
     })();
   </script>
@@ -86,7 +86,7 @@
   <div class="toast" id="toast">Copied to clipboard!</div>
 
   <script>
-    window.addEventListener('load', function() {
+    window.addEventListener("load", function() {
       if (window.Telegram && window.Telegram.WebApp) {
         window.Telegram.WebApp.ready();
         window.Telegram.WebApp.expand();
@@ -119,7 +119,16 @@
     }
 
     function copyText(text) {
-      navigator.clipboard.writeText(text);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
       if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
         window.Telegram.WebApp.HapticFeedback.impactOccurred("light");
       }
@@ -174,14 +183,14 @@
     }
 
     function triggerMonetagAd(styleId, textToCopyAfterAd) {
-      if (typeof show_12474508 === "function") {
-        show_12474508().then(() => {
+      if (typeof window.show_12474508 === "function") {
+        window.show_12474508().then(() => {
           unlockedStyles.add(styleId);
           renderFonts();
           copyText(textToCopyAfterAd);
           showToast("🎉 Style Unlocked & Copied!");
         }).catch(() => {
-          showToast("Ad couldn't load right now, tap again in a moment.");
+          showToast("Ad closed early or unavailable. Try again!");
         });
       } else {
         showToast("Ad still loading, tap again in 2 seconds...");
