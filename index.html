@@ -61,7 +61,7 @@
   <h2>✨ Stylish Fonts & Bio</h2>
   <p class="sub">Type your name or bio below, then tap any style to copy.</p>
 
-  <input type="text" id="userInput" placeholder="Type your text here..." value="Telegram Pro" />
+  <input type="text" id="userInput" placeholder="Type your text here..." value="Feranmi" />
 
   <div id="freeFonts"></div>
 
@@ -74,14 +74,16 @@
   <div class="toast" id="toast">Copied to clipboard!</div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
     const normal = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     const styles = [
       { name: "Bold Serif", vip: false, map: "𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗" },
-      { name: "Bold Italic", vip: false, map: "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛0123456789" },
+      { name: "Bold Italic", vip: false, map: "𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝐮𝐯𝐰𝐱𝐲𝐳0123456789" },
       { name: "Script Cursive", vip: false, map: "𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏0123456789" },
       { name: "Bold Cursive", vip: false, map: "𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789" },
       { name: "Monospace", vip: false, map: "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿" },
@@ -105,7 +107,7 @@
     }
 
     function renderFonts() {
-      const text = document.getElementById("userInput").value || "Telegram Pro";
+      const text = document.getElementById("userInput").value || "Feranmi";
       const freeContainer = document.getElementById("freeFonts");
       const vipContainer = document.getElementById("vipFonts");
       freeContainer.innerHTML = "";
@@ -124,7 +126,7 @@
         `;
         card.onclick = () => {
           navigator.clipboard.writeText(result);
-          if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
           const toast = document.getElementById("toast");
           toast.classList.add("show");
           setTimeout(() => toast.classList.remove("show"), 1500);
