@@ -4,15 +4,24 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Stylish Fonts & Bio Maker</title>
-<script src="https://w.tads.me/widget.js" data-app="app_FLnFeSjcASGCNaFq"></script>
+<script src="https://tads.me" data-app="app_FLnFeSjcASGCNaFq"></script>
 <script>
 document.write('<scr'+'ipt src="https://'+'telegram.org'+'/js/telegram-web-app.js"></scr'+'ipt>');
 document.write('<scr'+'ipt src="https://'+'libtl.com'+'/sdk.js" data-zone="12474508" data-sdk="show_12474508"></scr'+'ipt>');
 </script>
 <style>
-:root{--bg:var(--tg-theme-bg-color,#fff);--text:var(--tg-theme-text-color,#111);--hint:var(--tg-theme-hint-color,#707579);--card:var(--tg-theme-secondary-bg-color,#f4f4f5);--btn:var(--tg-theme-button-color,#2481cc);--btn-text:var(--tg-theme-button-text-color,#fff)}
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{margin:0;padding:16px;background:var(--bg);color:var(--text)}
+:root{--bg:var(--tg-theme-bg-color,#fff);--text:var(--tg-theme-text-color,#111);--hint:var(--tg-theme-hint-color,#707579);--card:var(--tg-theme-secondary-bg-color,#f4f4f5);--btn:var(--tg-theme-button-color,#2481cc);--btn-text:var(--tg-theme-button-text-color,#fff);--gold:#f59e0b}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:0 0 84px;background:var(--bg);color:var(--text)}
+
+.topbar{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid rgba(128,128,128,.15);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.topbar-title{font-size:17px;font-weight:700}
+.fp-badge{background:rgba(245,158,11,.15);border:1px solid var(--gold);color:var(--gold);padding:5px 12px;border-radius:20px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:4px}
+
+.page-wrap{padding:16px}
+.tab-view{display:none}
+.tab-view.active{display:block}
+
 h2{margin:0 0 6px;font-size:20px}
 p.sub{margin:0 0 14px;font-size:13px;color:var(--hint)}
 input{width:100%;padding:14px;font-size:16px;border:2px solid var(--btn);border-radius:12px;background:var(--card);color:var(--text);outline:none;margin-bottom:16px}
@@ -23,28 +32,162 @@ input{width:100%;padding:14px;font-size:16px;border:2px solid var(--btn);border-
 .font-output{font-size:17px;word-break:break-word;user-select:none;-webkit-user-select:none}
 .copy-badge{background:var(--btn);color:var(--btn-text);font-size:12px;font-weight:600;padding:7px 11px;border-radius:8px;flex-shrink:0;margin-left:10px}
 .copy-badge.locked{background:#e67e22;color:#fff}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:999;text-align:center;max-width:90%}
+
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px}
+.pill{background:var(--card);border:1px solid rgba(128,128,128,.2);color:var(--hint);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.pill.active{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+
+.reward-box{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid rgba(128,128,128,.15)}
+.reward-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.reward-title{font-size:15px;font-weight:700}
+.reward-desc{font-size:13px;color:var(--hint);margin:0 0 12px;line-height:1.4}
+.action-btn{width:100%;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;background:var(--btn);color:var(--btn-text)}
+.action-btn.gold{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff}
+.action-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.wheel-wrap{position:relative;width:210px;height:210px;margin:12px auto 16px}
+.wheel-pin{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--gold);z-index:10}
+#wheelCanvas{width:100%;height:100%;border-radius:50%;transition:transform 3.5s cubic-bezier(.17,.67,.12,.99)}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid rgba(128,128,128,.18);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px 12px;z-index:100}
+.nav-btn{background:none;border:none;color:var(--hint);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;cursor:pointer}
+.nav-btn .ico{font-size:19px}
+.nav-btn.active{color:var(--btn)}
+
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:999;text-align:center;max-width:90%}
 .toast.show{opacity:1}
 </style>
 </head>
 <body>
-<h2>✨ Stylish Fonts & Bio</h2>
-<p class="sub">Type your name or bio below, then tap any of the 25 styles to copy.</p>
-<input type="text" id="userInput" placeholder="Type your text here..." value="Feranmi" />
-<div class="section-title">Free Styles (10)</div>
-<div id="freeFonts"></div>
-<div class="section-title">👑 VIP Styles (15 — Watch Ad to Unlock Each)</div>
-<div id="vipFonts"></div>
+
+<div class="topbar">
+  <div class="topbar-title">✨ Stylish Fonts & Bio</div>
+  <div class="fp-badge">🪙 <span id="fpBalance">0</span> FP</div>
+</div>
+
+<div class="page-wrap">
+  <div id="view-fonts" class="tab-view active">
+    <p class="sub">Type your name or bio below, then tap any of the 25 styles to copy.</p>
+    <input type="text" id="userInput" placeholder="Type your text here..." value="Stylish Text" />
+    <div class="font-card" onclick="copyText('ㅤ')">
+      <div>
+        <span class="font-label">🔥 Rare Gamer Tool</span>
+        <div class="font-output">Invisible Space (Blank Name)</div>
+      </div>
+      <span class="copy-badge">Copy</span>
+    </div>
+    <div class="section-title">Free Styles (10)</div>
+    <div id="freeFonts"></div>
+    <div class="section-title">👑 VIP Styles (15 — Watch Ad to Unlock Each)</div>
+    <div id="vipFonts"></div>
+  </div>
+
+  <div id="view-bios" class="tab-view">
+    <h2>✨ Daily Bios</h2>
+    <p class="sub">Tap any bio to copy it straight to your clipboard.</p>
+    <div class="pills" id="bioPills">
+      <button class="pill active" onclick="renderBios('all',this)">All Vibes</button>
+      <button class="pill" onclick="renderBios('boss',this)">Boss & Hustle</button>
+      <button class="pill" onclick="renderBios('aesthetic',this)">Aesthetic</button>
+      <button class="pill" onclick="renderBios('love',this)">Love & Rizz</button>
+    </div>
+    <div id="bioList"></div>
+  </div>
+
+  <div id="view-gamer" class="tab-view">
+    <h2>🎮 Pro Gamer IDs</h2>
+    <p class="sub">Create stylish Free Fire, CODM & PUBG nicknames.</p>
+    <input type="text" id="gamerInput" placeholder="Enter your gamer tag..." value="Pro Gamer" />
+    <div id="gamerList"></div>
+  </div>
+
+  <div id="view-rewards" class="tab-view">
+    <h2>🎁 FP Rewards</h2>
+    <p class="sub">Earn Font Points (FP) daily to enter Sunday's Telegram Stars & Gift Draw!</p>
+
+    <div class="reward-box" style="text-align:center">
+      <div class="reward-top">
+        <span class="reward-title">🎡 Daily Lucky Wheel</span>
+        <span style="font-size:12px;color:var(--gold);font-weight:700" id="spinStatus">1 Free Spin</span>
+      </div>
+      <div class="wheel-wrap">
+        <div class="wheel-pin"></div>
+        <canvas id="wheelCanvas" width="210" height="210"></canvas>
+      </div>
+      <button class="action-btn gold" id="spinBtn" onclick="spinWheel()">Spin Now (Free)</button>
+    </div>
+
+    <div class="reward-box">
+      <div class="reward-top">
+        <span class="reward-title">🎬 Watch Short Ad</span>
+        <span style="font-size:12px;color:#16a34a;font-weight:700">+10 FP</span>
+      </div>
+      <p class="reward-desc" id="adCounterText">Watch a quick ad to earn 10 FP. (0/8 watched today)</p>
+      <button class="action-btn" id="watchAdBtn" onclick="earnAdFP()">Watch Ad (+10 FP)</button>
+    </div>
+
+    <div class="reward-box">
+      <div class="reward-top">
+        <span class="reward-title">🤝 Invite a Friend</span>
+        <span style="font-size:12px;color:#16a34a;font-weight:700">+25 FP</span>
+      </div>
+      <p class="reward-desc">Share @StylishFontStudioBot with friends on Telegram or WhatsApp groups.</p>
+      <button class="action-btn" onclick="inviteFriendFP()">Share & Earn +25 FP</button>
+    </div>
+
+    <div class="reward-box" style="border:1.5px solid var(--gold)">
+      <div class="reward-top">
+        <span class="reward-title">⭐ Weekly Stars & Gift Draw</span>
+        <span style="font-size:12px;color:var(--gold);font-weight:700" id="ticketText">Tickets: 0</span>
+      </div>
+      <p class="reward-desc">Every Sunday, 3 lucky winners receive a <strong>15-Star Telegram Gift</strong>! Exchange <strong>100 FP</strong> for 1 entry ticket.</p>
+      <button class="action-btn gold" onclick="enterStarDraw()">Buy 1 Raffle Ticket (100 FP)</button>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-btn active" onclick="openTab('fonts',this)"><span class="ico">✍️</span><span>Fonts</span></button>
+  <button class="nav-btn" onclick="openTab('bios',this)"><span class="ico">✨</span><span>Daily Bios</span></button>
+  <button class="nav-btn" onclick="openTab('gamer',this)"><span class="ico">🎮</span><span>Gamer IDs</span></button>
+  <button class="nav-btn" onclick="openTab('rewards',this)"><span class="ico">🎁</span><span>Rewards</span></button>
+</div>
+
 <div class="toast" id="toast">Copied to clipboard!</div>
 <script>
 const ZONE_ID="12474508";
+const BOT_USERNAME="StylishFontStudioBot";
 if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}
+
+const todayStr=new Date().toISOString().slice(0,10);
+let fpState=JSON.parse(localStorage.getItem("fpStudioData"))||{fp:20,tickets:0,lastSpin:"",adDate:todayStr,adCount:0,lastShare:0};
+if(fpState.adDate!==todayStr){fpState.adDate=todayStr;fpState.adCount=0;}
+
+function updateFPUI(){
+localStorage.setItem("fpStudioData",JSON.stringify(fpState));
+document.getElementById("fpBalance").textContent=fpState.fp;
+document.getElementById("ticketText").textContent="Tickets: "+fpState.tickets;
+document.getElementById("adCounterText").textContent=`Watch a quick ad to earn 10 FP. (${fpState.adCount}/8 watched today)`;
+const canSpin=fpState.lastSpin!==todayStr;
+document.getElementById("spinStatus").textContent=canSpin?"1 Free Spin":"Done Today";
+const sBtn=document.getElementById("spinBtn");
+sBtn.disabled=!canSpin;
+sBtn.textContent=canSpin?"Spin Now (Free)":"Come Back Tomorrow";
+}
+
+function openTab(name,btn){
+document.querySelectorAll(".tab-view").forEach(v=>v.classList.remove("active"));
+document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+document.getElementById("view-"+name).classList.add("active");
+btn.classList.add("active");
+}
+
 const unlockedStyles=new Set();
 const normal="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 const styles=[
 {id:"bold_serif",name:"Bold Serif",vip:false,map:"𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗"},
 {id:"bold_italic",name:"Bold Italic",vip:false,map:"𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝐢𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝐮𝐯𝐰𝐱𝐲𝐳0123456789"},
-{id:"sans_bold",name:"Modern Sans Bold",vip:false,map:"𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝐝𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝐲𝘇𝟬𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟴𝟵"},
+{id:"sans_bold",name:"Modern Sans Bold",vip:false,map:"𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝐝𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘴𝘁𝘂𝘃𝘄𝘅𝐲𝘇𝟬𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟴𝟵"},
 {id:"sans_italic",name:"Clean Sans Italic",vip:false,map:"𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻0123456789"},
 {id:"script",name:"Script Cursive",vip:false,map:"𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏0123456789"},
 {id:"bold_script",name:"Bold Cursive",vip:false,map:"𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789"},
@@ -71,10 +214,142 @@ const styles=[
 function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
 function copyText(text){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text)}else{const el=document.createElement("textarea");el.value=text;document.body.appendChild(el);el.select();document.execCommand("copy");document.body.removeChild(el)}if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.HapticFeedback){window.Telegram.WebApp.HapticFeedback.impactOccurred("light")}showToast("Copied to clipboard!")}
 function convertText(text,style){const mapArr=Array.from(style.map);let chars=Array.from(text);if(style.reverse)chars=chars.reverse();let out="";for(let c of chars){const idx=normal.indexOf(c);let mc=idx!==-1&&mapArr[idx]?mapArr[idx]:c;if(style.combine&&c!==" ")mc+=style.combine;out+=mc}return(style.prefix||"")+out+(style.suffix||"")}
-function renderFonts(){const text=document.getElementById("userInput").value||"Feranmi";const freeC=document.getElementById("freeFonts");const vipC=document.getElementById("vipFonts");freeC.innerHTML="";vipC.innerHTML="";styles.forEach(s=>{const res=convertText(text,s);const isL=s.vip&&!unlockedStyles.has(s.id);const card=document.createElement("div");card.className="font-card";const left=document.createElement("div");const lbl=document.createElement("span");lbl.className="font-label";lbl.textContent=s.name;const out=document.createElement("div");out.className="font-output";out.textContent=res;left.appendChild(lbl);left.appendChild(out);const badge=document.createElement("span");badge.className=isL?"copy-badge locked":"copy-badge";badge.textContent=isL?"🔒 Watch Ad":"Copy";card.appendChild(left);card.appendChild(badge);card.onclick=()=>isL?triggerMonetagAd(s.id,res):copyText(res);(s.vip?vipC:freeC).appendChild(card)})}
+function renderFonts(){const text=document.getElementById("userInput").value||"Stylish Text";const freeC=document.getElementById("freeFonts");const vipC=document.getElementById("vipFonts");freeC.innerHTML="";vipC.innerHTML="";styles.forEach(s=>{const res=convertText(text,s);const isL=s.vip&&!unlockedStyles.has(s.id);const card=document.createElement("div");card.className="font-card";const left=document.createElement("div");const lbl=document.createElement("span");lbl.className="font-label";lbl.textContent=s.name;const out=document.createElement("div");out.className="font-output";out.textContent=res;left.appendChild(lbl);left.appendChild(out);const badge=document.createElement("span");badge.className=isL?"copy-badge locked":"copy-badge";badge.textContent=isL?"🔒 Watch Ad":"Copy";card.appendChild(left);card.appendChild(badge);card.onclick=()=>isL?triggerMonetagAd(s.id,res):copyText(res);(s.vip?vipC:freeC).appendChild(card)})}
 function triggerMonetagAd(id,txt){const showAd=window["show_"+ZONE_ID];if(typeof showAd==="function"){showAd().then(()=>{unlockedStyles.add(id);renderFonts();copyText(txt);showToast("🎉 Style Unlocked & Copied!")}).catch(()=>{showToast("⚠️ Ad couldn't load. Try again.")})}else{showToast("⚠️ Ad loading, try again in a second.")}}
 document.getElementById("userInput").addEventListener("input",renderFonts);
+
+const bios=[
+{cat:"boss",text:"𝔖𝔦𝔩𝔢𝔫𝔱 𝔪𝔬𝔳𝔢𝔰, 𝔩𝔬𝔲𝔡 𝔯𝔢𝔰𝔲𝔩𝔱𝔰. 💼⚡"},
+{cat:"boss",text:"Focused on building an empire, not explaining myself. 👑"},
+{cat:"boss",text:"No shortcuts. Just pure grind and grace. 🚀🔥"},
+{cat:"aesthetic",text:"⋆｡°✩ 𝑑𝑟𝑒𝑎𝑚𝑖𝑛𝑔 𝑖𝑛 𝑐𝑜𝑙𝑜𝑟 ✩°｡⋆"},
+{cat:"aesthetic",text:"✦ 𝚖𝚘𝚘𝚗𝚕𝚒𝚐𝚑𝚝 𝚟𝚒𝚋𝚎𝚜 & 𝚐𝚘𝚘𝚍 𝚎𝚗𝚎𝚛𝚐𝚢 ✦"},
+{cat:"aesthetic",text:"☁️ 𝘭𝘪𝘷𝘪𝘯𝘨 𝘮𝘺 𝘰𝘸𝘯 𝘴𝘵𝘰𝘳𝘺 ☁️"},
+{cat:"love",text:"𝚈𝚘𝚞 𝚊𝚛𝚎 𝚖𝚢 𝚏𝚊𝚟𝚘𝚛𝚒𝚝𝚎 𝚗𝚘𝚝𝚒𝚏𝚒𝚌𝚊𝚝𝚒𝚘𝚗. ❤️✨"},
+{cat:"love",text:"Taken by someone who makes every day better. 🔒💍"}
+];
+function renderBios(cat,btn){
+if(btn){document.querySelectorAll("#bioPills .pill").forEach(p=>p.classList.remove("active"));btn.classList.add("active");}
+const list=cat==="all"?bios:bios.filter(b=>b.cat===cat);
+document.getElementById("bioList").innerHTML=list.map(b=>`<div class="font-card" onclick="copyText('${b.text.replace(/'/g,"\\'")}')"><div class="font-output">${b.text}</div><span class="copy-badge">Copy</span></div>`).join("");
+}
+
+const gamerFormats=[
+n=>`꧁༒☬${n}☬༒꧂`,
+n=>`★彡[${n}]彡★`,
+n=>`⚡${n}々YT⚡`,
+n=>`▄︻デ${n}══━一`,
+n=>`♛ ${n} ♛`,
+n=>`『${n}』• Pro`,
+n=>`么 ${n} ツ`,
+n=>`☠️ 𝕯𝖆𝖗𝖐_${n} ☠️`
+];
+function renderGamer(){
+const raw=document.getElementById("gamerInput").value||"Pro Gamer";
+const styled=convertText(raw,styles[2]);
+document.getElementById("gamerList").innerHTML=gamerFormats.map((fn,i)=>{
+const tag=fn(i%2===0?styled:raw);
+return `<div class="font-card" onclick="copyText('${tag.replace(/'/g,"\\'")}')"><div class="font-output">${tag}</div><span class="copy-badge">Copy</span></div>`;
+}).join("");
+}
+document.getElementById("gamerInput").addEventListener("input",renderGamer);
+
+const slices=[
+{label:"+5 FP",val:5,color:"#334155"},
+{label:"+20 FP",val:20,color:"#2563eb"},
+{label:"+10 FP",val:10,color:"#0284c7"},
+{label:"+50 FP",val:50,color:"#ea580c"},
+{label:"+5 FP",val:5,color:"#334155"},
+{label:"+15 FP",val:15,color:"#16a34a"}
+];
+function drawWheel(){
+  const c=document.getElementById("wheelCanvas");
+  const ctx=c.getContext("2d");
+  const arc=(2 * Math.PI) / slices.length;
+  slices.forEach((s,i)=>{
+    const a=i * arc;
+    ctx.beginPath();
+    ctx.fillStyle=s.color;
+    ctx.moveTo(105,105);
+    ctx.arc(105,105,102,a,a+arc);
+    ctx.fill();
+    ctx.save();
+    ctx.translate(105,105);
+    ctx.rotate(a+arc/2);
+    ctx.fillStyle="#fff";
+    ctx.font="bold 13px sans-serif";
+    ctx.fillText(s.label,38,5);
+    ctx.restore();
+  });
+}
+
+let rot=0;
+function spinWheel(){
+  if(fpState.lastSpin===todayStr)return;
+  const idx=Math.floor(Math.random() * slices.length);
+  const deg=360 / slices.length;
+  rot+=1440+(360-(idx * deg + deg/2)-90);
+  document.getElementById("wheelCanvas").style.transform=`rotate(${rot}deg)`;
+  document.getElementById("spinBtn").disabled=true;
+  setTimeout(()=>{
+    const won=slices[idx].val;
+    fpState.fp+=won;
+    fpState.lastSpin=todayStr;
+    updateFPUI();
+    showToast(`🎉 You won +${won} FP!`);
+  },3600);
+}
+
+function earnAdFP(){
+  if(fpState.adCount>=8){showToast("Daily limit reached (8/8). Come back tomorrow!");return;}
+  const showAd=window["show_"+ZONE_ID];
+  if(typeof showAd==="function"){
+    showAd().then(()=>{
+      fpState.fp+=10;
+      fpState.adCount+=1;
+      updateFPUI();
+      showToast("🎬 +10 FP earned!");
+    }).catch(()=>showToast("⚠️ Ad couldn't load. Try again."));
+  }else{
+    showToast("⚠️ Ad loading, try again in a second.");
+  }
+}
+
+function inviteFriendFP(){
+  const tg=window.Telegram?.WebApp;
+  const uid=tg?.initDataUnsafe?.user?.id||"";
+  const baseBot="https://"+"t.me/"+BOT_USERNAME;
+  const link=uid?baseBot+"?start=ref_"+uid:baseBot;
+  const shareUrl="https://"+"t.me/share/url?url="+encodeURIComponent(link)+"&text="+encodeURIComponent("✨ Create cool stylish fonts, TikTok bios & pro gaming names!");
+  if(tg)tg.openTelegramLink(shareUrl);else window.open(shareUrl,"_blank");
+  if(Date.now()-fpState.lastShare>30000){
+    fpState.lastShare=Date.now();
+    fpState.fp+=25;
+    updateFPUI();
+    showToast("🤝 Shared! +25 FP earned!");
+  }
+}
+
+function enterStarDraw(){
+  if(fpState.fp<100){showToast("You need 100 FP for a raffle ticket!");return;}
+  fpState.fp-=100;
+  fpState.tickets+=1;
+  updateFPUI();
+  showToast(`🎟️ Ticket #${fpState.tickets} entered for Sunday's Star Draw!`);
+  const tg=window.Telegram?.WebApp;
+  const u=tg?.initDataUnsafe?.user;
+  if(tg&&u){
+    const uname=u.username?"@"+u.username:(u.first_name||"User");
+    const msg=encodeURIComponent(`/entry ${uname} (ID:${u.id}) Tickets:${fpState.tickets}`);
+    tg.openTelegramLink("https://"+"t.me/"+BOT_USERNAME+"?text="+msg);
+  }
+}
+
 renderFonts();
+renderBios("all");
+renderGamer();
+drawWheel();
+updateFPUI();
 </script>
 </body>
 </html>
